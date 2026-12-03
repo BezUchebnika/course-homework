@@ -134,6 +134,8 @@ button:focus-visible,select:focus-visible{outline:3px solid #85B7EB;outline-offs
 .black-btn{align-self:stretch;background:#1A1A1A;color:#FFFFFF;border:0;border-radius:14px;padding:15px 18px;font-size:17px;font-weight:700;cursor:pointer}
 .foot{font-size:14px;color:#5B6470;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px}
 .foot a{color:#1A1A1A}
+.exbtn{display:block;margin-top:6px;background:none;border:0;padding:4px 0;color:#1F4E7A;text-decoration:underline;cursor:pointer;font-size:15px;font-family:inherit}
+.starters li .exans{display:block;font-size:17px;color:#1F4E7A;font-style:normal;background:#E3EEFA;border-radius:8px;padding:6px 10px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -339,7 +341,7 @@ var GAPS=[
 
 /* Circles: [title, description, items, label] */
 var CIRCLES=[
- ["Пять просьб на каждый день","Озвучьте вежливую просьбу для каждой ситуации. Используйте can, could, would you mind.",
+ ["Пять просьб на каждый день","Озвучьте вежливую просьбу для каждой ситуации. Используйте can, could, would you mind. Сначала попробуйте сами, а пример откройте, только если не знаете, как сказать.",
   [["Вы в кафе и хотите попросить счёт.","Например: Can I have the bill, please?"],["Ваш ноутбук не работает, попросите коллегу помочь.","Например: Could you help me with my laptop?"],["Вы не расслышали собеседника, попросите повторить.","Например: Could you repeat that, please?"],["Попросите друга прислать вам фото со вчерашней встречи.","Например: Could you send me the photos, please?"],["Вы заняты, попросите человека подождать пять минут.","Например: Would you mind waiting five minutes?"]],"Ситуации"],
  ["Вежливый отказ","В каждой ситуации вежливо откажите по схеме: тёплое слово, потом отказ, потом причина или другой вариант. Никогда не начинайте с голого «No».",
   [["Коллега зовёт на обед, но вы очень заняты.","Например: Thanks, but I can't. I'm really busy today."],["Друг просит помочь с переездом в выходные, но вас не будет в городе.","Например: Sorry, I can't make it. I'm out of town this weekend."],["Вам предлагают ещё кусок торта, но вы уже наелись.","Например: Thanks, it's really good, but I'm full."],["Вас зовут на встречу сегодня вечером, но вы можете только завтра.","Например: I can't tonight, but how about tomorrow?"]],"Ситуации"]
@@ -486,7 +488,13 @@ function renderCircles(){
     var c=document.createElement("div");c.className="card";
     c.innerHTML='<span class="qnum">Кружочек '+(i+1)+'</span><p class="q">'+p[0]+'</p><p class="hint">'+p[1]+'</p><span class="slabel">'+(p[3]||"Можно начать так")+'</span>';
     var ul=document.createElement("ul");ul.className="starters";
-    p[2].forEach(function(x){var li=document.createElement("li");li.innerHTML=x[0]+"<span>"+x[1]+"</span>";ul.appendChild(li);});
+    p[2].forEach(function(x){var li=document.createElement("li");
+      if(p[3]){li.textContent=x[0];var ex=document.createElement("span");ex.className="exans";ex.textContent=x[1].replace(/^Например:\s*/,"");ex.hidden=true;
+        var bt=document.createElement("button");bt.className="exbtn";bt.textContent="Показать пример";
+        bt.onclick=function(){ex.hidden=!ex.hidden;bt.textContent=ex.hidden?"Показать пример":"Скрыть пример";};
+        li.appendChild(bt);li.appendChild(ex);}
+      else li.innerHTML=x[0]+"<span>"+x[1]+"</span>";
+      ul.appendChild(li);});
     c.appendChild(ul);box.appendChild(c);
   });
 }
