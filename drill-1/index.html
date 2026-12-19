@@ -203,7 +203,7 @@ function showA(it){
     b.onclick=function(){
       o.querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(x.textContent===d[2])x.classList.add("ok");});
       var g=$("gap");g.textContent=d[2];
-      if(v===d[2]){g.classList.add("ok");if(!it.retry)done++;}
+      if(v===d[2]){g.classList.add("ok");done++;}
       else{b.classList.add("bad");g.classList.add("bad");errors[d[5]]++;
         var f=document.createElement("p");f.className="fb";f.textContent=HINT[d[5]];c.insertBefore(f,o.nextSibling);requeue(it);}
       progress();nextBtn(c);
@@ -233,7 +233,7 @@ function showB(it){
   function check(){
     built.dataset.locked="1";
     var mine=[].map.call(built.children,function(x){return x.textContent;}).join(" ");
-    if(mine===words.join(" ")){built.classList.add("ok");if(!it.retry)done++;}
+    if(mine===words.join(" ")){built.classList.add("ok");done++;}
     else{built.classList.add("bad");errors.order++;
       var a=document.createElement("p");a.className="ans";a.textContent=d[1];c.insertBefore(a,pool);requeue(it);}
     pool.remove();progress();nextBtn(c);
@@ -248,7 +248,7 @@ function showC(it){
     var a=document.createElement("p");a.className="ans";a.textContent=d[1];c.appendChild(a);
     var m=document.createElement("div");m.className="marks";
     var y=document.createElement("button");y.className="mark yes";y.textContent="Получилось";
-    y.onclick=function(){if(!it.retry)done++;next();};
+    y.onclick=function(){done++;next();};
     var n=document.createElement("button");n.className="mark no";n.textContent="Повторить потом";
     n.onclick=function(){requeue(it);next();};
     m.appendChild(y);m.appendChild(n);c.appendChild(m);
