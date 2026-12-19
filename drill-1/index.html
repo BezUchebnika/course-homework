@@ -269,8 +269,8 @@ function finish(){
          order:"Чаще всего ошибки в порядке слов: кто, что делает, где или когда."}[top];
   }
   c.innerHTML='<span class="kind">Круг '+sets+' пройден</span><h2 style="font-size:30px">'+(err?'Хорошая работа':'Без единой ошибки')+'</h2>'+
-    '<p>'+(err?'Все ошибки вы исправили по ходу. '+tip:'Всё с первого раза. Можно пройти ещё раз: фразы будут другие.')+'</p>';
-  var again=document.createElement("button");again.className="ghost";again.textContent="Ещё раз";again.onclick=newSet;
+    '<p>'+(err?'Все ошибки вы исправили по ходу. '+tip:'Всё с первого раза.')+'</p><p>В следующем круге будут новые фразы.</p>';
+  var again=document.createElement("button");again.className="ghost";again.textContent="Следующий круг";again.onclick=newSet;
   c.appendChild(again);st.appendChild(c);
 }
 function start(){
