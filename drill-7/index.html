@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid #85B7EB;outline-offset:2px}
    tag: pos = чьё, pron = someone/anything, qty = сколько, sa = some/any */
 var A=[
  ["I can't find ___ keys.","Не могу найти ключи.","my","me","mine","pos","Ключи мои: my. По-русски «мои» можно пропустить, в английском нельзя."],
- ["She calls ___ mom every day.","Она звонит маме каждый день.","her","she","his","pos","Мама её: her."],
+ ["She calls ___ mom every day.","Она звонит маме каждый день.","her","she","hers","pos","Мама её: her. Hers стоит без существительного: It's hers."],
  ["He takes ___ bag and leaves.","Он берёт сумку и уходит.","his","he","him","pos","Сумка его: his."],
  ["We love ___ new apartment.","Мы обожаем нашу новую квартиру.","our","us","we","pos"],
  ["They want to sell ___ car.","Они хотят продать машину.","their","there","they","pos","Машина их: their. There значит «там»."],
@@ -91,35 +91,35 @@ var A=[
  ["___ is at the door.","Кто-то за дверью.","Someone","Anyone","Everyone","pron","Кто-то, в утверждении: someone."],
  ["Does ___ want coffee?","Кто-нибудь хочет кофе?","anyone","nobody","something","pron","Кто-нибудь, в вопросе: anyone."],
  ["I don't know ___ here.","Я никого здесь не знаю.","anyone","nobody","someone","pron","Уже есть don't. Второе отрицание не нужно: anyone."],
- ["___ knows the answer.","Никто не знает ответа.","Nobody","Anybody","Somebody","pron","Никто: nobody. И без not: оно уже отрицание."],
+ ["___ knows the answer.","Никто не знает ответа.","Nobody","Everybody","Somebody","pron","Никто: nobody. И без not: оно уже отрицание."],
  ["___ is ready. Let's go!","Всё готово. Пошли!","Everything","Anything","Something","pron","Всё: everything."],
  ["There's ___ in the fridge.","В холодильнике ничего нет.","nothing","anything","something","pron","Ничего: nothing. There's nothing, без not."],
- ["I want ___ to drink.","Я хочу что-нибудь попить.","something","anything","nothing","pron","Это утверждение, поэтому some-: something. Хотя по-русски «что-нибудь»."],
+ ["I want ___ to drink.","Хочу чего-нибудь попить.","something","anything","nothing","pron","Это утверждение, поэтому some-: something. Хотя по-русски «чего-нибудь»."],
  ["Everyone ___ here.","Все здесь.","is","are","be","pron","Everyone в единственном числе: is. Как «каждый здесь»."],
  ["Nobody ___ here on Sundays.","По воскресеньям здесь никто не работает.","works","work","doesn't work","pron","Nobody уже отрицание, и это единственное число: works."],
  ["Do you need ___ from the store?","Тебе что-нибудь нужно из магазина?","anything","nothing","everything","pron","Вопрос: anything."],
  ["How ___ is this?","Сколько это стоит?","much","many","lot","qty","Про цену: How much."],
- ["How ___ people are coming?","Сколько людей придёт?","many","much","lot of","qty","Людей можно посчитать: many."],
+ ["How ___ people are coming?","Сколько человек придёт?","many","much","lot of","qty","Людей можно посчитать: many."],
  ["There's too ___ salt in the soup.","В супе слишком много соли.","much","many","few","qty","Соль не посчитать: much."],
  ["There are too ___ people here.","Здесь слишком много людей.","many","much","lot","qty","Людей можно посчитать: many."],
- ["I have ___ friends in this city.","У меня много друзей в этом городе.","a lot of","much","lots","qty","Друзей можно посчитать, much не подходит. A lot of подходит для всего."],
+ ["I have ___ friends in this city.","У меня много друзей в этом городе.","a lot of","much","lots","qty","Друзей можно посчитать, much не подходит. Lots без of не работает: lots of friends. A lot of подходит для всего."],
  ["We have ___ time. Let's get coffee.","У нас есть немного времени. Давай выпьем кофе.","a little","a few","few","qty","Время не посчитать, и оно есть: a little."],
  ["I need ___ minutes.","Мне нужно несколько минут.","a few","a little","much","qty","Минуты можно посчитать, и их несколько: a few."],
  ["He has very ___ money, so he can't buy it.","У него очень мало денег, поэтому он не может это купить.","little","a little","few","qty","Мало, почти нет: little без a. Деньги не посчитать."],
  ["Very ___ people know this.","Очень мало кто это знает.","few","a few","little","qty","Мало, почти никто: few без a. Людей можно посчитать."],
  ["There isn't ___ milk left.","Молока осталось мало.","much","many","a few","qty","Молоко не посчитать, и есть not: much."],
- ["There aren't ___ chairs.","Стульев мало.","many","much","a little","qty","Стулья можно посчитать, и есть not: many."],
- ["I drink ___ coffee.","Я пью много кофе.","a lot of","many","a few","qty","В утверждении естественнее всего a lot of."],
+ ["There aren't ___ chairs left.","Стульев осталось мало.","many","much","a little","qty","Стулья можно посчитать, и есть not: many."],
+ ["I drink ___ coffee.","Я пью много кофе.","a lot of","many","a few","qty","Кофе не посчитать, поэтому many и a few не подходят. В утверждении естественнее всего a lot of."],
  ["I have ___ questions.","У меня есть несколько вопросов.","some","any","much","sa","Утверждение: some."],
  ["Do you have ___ questions?","У вас есть вопросы?","any","much","a","sa","Вопрос: any."],
  ["I don't have ___ money.","У меня нет денег.","any","some","no","sa","Есть don't, значит any. No было бы вторым отрицанием."],
- ["Would you like ___ tea?","Хотите чаю?","some","any","many","sa","Когда предлагаем, some даже в вопросе."],
+ ["Would you like ___ tea?","Хотите чаю?","some","any","many","sa","Когда предлагаем, some даже в вопросе. Any здесь звучит так, будто вам всё равно, а не как приглашение."],
  ["There are ___ apples on the table.","На столе есть яблоки.","some","any","much","sa","Утверждение: some."],
- ["Are there ___ cheap hotels here?","Здесь есть дешёвые отели?","any","a","much","sa","Вопрос: any."],
+ ["Are there ___ cheap hotels around here?","Здесь поблизости есть дешёвые отели?","any","a","much","sa","Вопрос: any."],
  ["We don't have ___ bread.","У нас нет хлеба.","any","some","many","sa","Отрицание: any."],
- ["Can I have ___ water, please?","Можно мне воды?","some","any","many","sa","Когда просим, some, как и при предложении."]
+ ["Can I have ___ water, please?","Можно мне воды, пожалуйста?","some","any","many","sa","Когда просим или предлагаем, ставим some."]
 ];
-var HINT={pos:"Чьё это: my, your, his, her, its, our, their.",pron:"Some- в утверждении, any- в вопросе и после not, no- уже само отрицание.",qty:"Можно посчитать: many, a few, few. Нельзя: much, a little, little. A lot of подходит для всего.",sa:"Some в утверждении и когда предлагаем или просим. Any в вопросе и отрицании."};
+var HINT={pos:"Чьё это: my, your, his, her, its, our, their.",pron:"Some- в утверждении и в просьбе, any- в вопросе и после not. No- уже отрицание, not с ним не нужен. Everyone — все, everything — всё; глагол после них как после he: is, knows.",qty:"Можно посчитать: many, a few, few. Нельзя: much, a little, little. A lot of подходит для всего.",sa:"Some в утверждении и когда предлагаем или просим. Any в вопросе и отрицании."};
 /* B: build the sentence. [russian, english] */
 var B=[
  ["Здесь кто-нибудь есть?","Is anyone here?"],
@@ -137,14 +137,14 @@ var B=[
 ];
 /* C: say aloud. [russian, english] */
 var C=[
- ["Сколько стоит доставка?","How much is shipping?"],
- ["Сколько у тебя братьев и сестёр?","How many brothers and sisters do you have?"],
- ["У меня есть пара вопросов.","I have a couple of questions."],
- ["Есть это в размере побольше?","Do you have this in a bigger size?"],
+ ["Сколько стоит доставка?","How much is shipping?","How much is delivery?"],
+ ["Сколько у тебя братьев и сестёр?","How many brothers and sisters do you have?","How many siblings do you have?"],
+ ["У меня есть пара вопросов.","I have a couple of questions.","I have a few questions."],
+ ["А есть на размер больше?","Do you have this in a bigger size?","Do you have this in a larger size?"],
  ["Это слишком дорого.","It's too expensive."],
  ["Я не могу себе это позволить.","I can't afford it."],
  ["Мне совсем немного молока, пожалуйста.","Just a little milk, please."],
- ["Здесь кто-нибудь сидит? Нет, никто.","Is anyone sitting here? No, nobody is."],
+ ["Здесь кто-нибудь сидит? Нет, никто.","Is anyone sitting here? No, nobody is.","Is anyone sitting here? No, it's free."],
  ["Все устали.","Everyone is tired."],
  ["Тебе кто-то звонит.","Someone is calling you."],
  ["У меня сегодня совсем нет времени.","I don't have any time today."],
@@ -153,7 +153,7 @@ var C=[
  ["Их квартира очень большая.","Their apartment is very big."],
  ["Мне нужно кое-что купить.","I need to buy something."],
  ["Я ничего не знаю.","I don't know anything."],
- ["В магазине почти никого нет.","There's hardly anyone in the store."],
+ ["В магазине почти никого нет.","There's hardly anyone in the store.","There's almost no one in the store."],
  ["Здесь полно места.","There's plenty of room here."],
  ["Как минимум десять человек.","At least ten people."],
  ["Я возьму несколько яблок.","I'll take a few apples."]
@@ -232,7 +232,7 @@ function showB(it){
   function check(){
     built.dataset.locked="1";
     var mine=[].map.call(built.children,function(x){return x.textContent;}).join(" ");
-    if(mine===words.join(" ")){built.classList.add("ok");done++;}
+    if(mine===words.join(" ")||(d[2]||[]).some(function(x){return mine.toLowerCase()===x.replace(/\.$/,"").toLowerCase();})){built.classList.add("ok");done++;}
     else{built.classList.add("bad");errors.order++;
       var a=document.createElement("p");a.className="ans";a.textContent=d[1];c.insertBefore(a,pool);requeue(it);}
     pool.remove();progress();nextBtn(c);
@@ -244,7 +244,7 @@ function showC(it){
   var show=document.createElement("button");show.className="next";show.textContent="Показать ответ";
   show.onclick=function(){
     show.remove();
-    var a=document.createElement("p");a.className="ans";a.textContent=d[1];c.appendChild(a);
+    var a=document.createElement("p");a.className="ans";a.textContent=d[1];c.appendChild(a);if(d[2]){var al=document.createElement("p");al.className="ru";al.textContent="Можно и так: "+d[2];c.appendChild(al);}
     var m=document.createElement("div");m.className="marks";
     var y=document.createElement("button");y.className="mark yes";y.textContent="Получилось";
     y.onclick=function(){done++;next();};
