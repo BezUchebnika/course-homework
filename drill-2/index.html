@@ -110,52 +110,52 @@ var A=[
  ["How ___ you get to work?","Как вы добираетесь до работы?","do","are","does","wh","Добираться: действие. You: do."],
  ["Why ___ she eat breakfast?","Почему она не завтракает?","doesn't","don't","isn't","wh","Действие, she, и есть «не»: doesn't."],
  ["Where ___ the gym?","Где спортзал?","is","does","do","wh","Где находится: это состояние. Where is…?"],
- ["I ___ tea in the morning.","Я всегда пью чай утром.","always drink","drink always","always drinks","adv","Always стоит перед глаголом: I always drink."],
+ ["I ___ tea in the morning.","Я всегда пью чай по утрам.","always drink","drink always","always drinks","adv","Always стоит перед глаголом: I always drink."],
  ["She ___ on time.","Она всегда вовремя.","is always","always is","always","adv","С am, is, are наречие идёт после: is always."],
  ["He ___ coffee.","Он никогда не пьёт кофе.","never drinks","doesn't never drink","never drink","adv","Never уже значит «не», doesn't не нужен. Поэтому s возвращается: never drinks."],
  ["We ___ cook on weekends.","Мы обычно готовим на выходных.","usually","usual","are usually","adv","Готовить: действие, наречие перед глаголом. Are не нужен."],
- ["I'm ___ tired in the evening.","Вечером я обычно устаю.","usually","usual","use","adv","После am: I'm usually tired."],
+ ["I'm ___ tired in the evening.","Вечером я обычно устаю.","usually","usual","do usually","adv","С am наречие ставим после него: I'm usually tired. Do здесь не нужен."],
  ["She ___ skips breakfast.","Она иногда пропускает завтрак.","sometimes","sometime","some times","adv","«Иногда»: sometimes, одним словом и с s."],
  ["They ___ late.","Они никогда не опаздывают.","are never","never are","don't never","adv","Опаздывать: состояние. Never после are."],
- ["I ___ grab coffee on the way to work.","Я обычно беру кофе по дороге на работу.","usually","am usually","usually am","adv","Grab: действие. Наречие перед глаголом, am не нужен."]
+ ["I ___ grab a coffee on the way to work.","Я обычно беру кофе по дороге на работу.","usually","am usually","usually am","adv","Grab: действие. Наречие перед глаголом, am не нужен."]
 ];
-var HINT={neg:"Состояние (устал, готов, опаздывать): am not, isn't, aren't. Действие: don't, doesn't и глагол без s.",q:"Состояние: Am, Is, Are в начале. Действие: Do или Does в начале, глагол без s.",wh:"Вопросительное слово, потом помощник, потом кто, потом глагол.",adv:"Always, never, usually перед глаголом, но после am, is, are."};
+var HINT={neg:"Состояние (устал, готов, опаздываю): am not, isn't, aren't. Действие: don't, doesn't и глагол без s.",q:"Состояние: Am, Is, Are в начале. Действие: Do или Does в начале, глагол без s.",wh:"Вопросительное слово, потом is / are или do / does, потом кто, потом глагол (если это действие). Если who = «кто делает», помощник не нужен: Who cooks at home?",adv:"Always, never, usually перед глаголом, но после am, is, are."};
 /* B: build the sentence. [russian, english] */
 var B=[
  ["Я не устал.","I'm not tired."],
  ["Она не готовит.","She doesn't cook."],
  ["Вы пьёте кофе?","Do you drink coffee?"],
  ["Где она работает?","Where does she work?"],
- ["Почему ты не завтракаешь?","Why don't you eat breakfast?"],
+ ["Почему она не завтракает?","Why doesn't she eat breakfast?"],
  ["Он всегда вовремя.","He is always on time."],
- ["Я никогда не пью кофе вечером.","I never drink coffee in the evening."],
- ["Ты сейчас занят?","Are you busy now?"],
+ ["Я никогда не пью кофе вечером.","I never drink coffee in the evening.",["In the evening I never drink coffee."]],
+ ["Ты сейчас занят?","Are you busy right now?"],
  ["Что вы обычно делаете на выходных?","What do you usually do on weekends?"],
- ["Мы не опаздываем.","We aren't late."],
+ ["Она часто ходит в спортзал?","Does she often go to the gym?",["Does she go to the gym often?"]],
  ["Твой брат здесь живёт?","Does your brother live here?"],
- ["Она обычно просыпается в семь.","She usually wakes up at seven."]
+ ["Она обычно просыпается в семь.","She usually wakes up at seven.",["Usually she wakes up at seven."]]
 ];
 /* C: say aloud. [russian, english] */
 var C=[
  ["Я не жаворонок.","I'm not a morning person."],
- ["Во сколько ты обычно встаёшь?","What time do you usually get up?"],
+ ["Во сколько ты обычно встаёшь?","What time do you usually get up?","What time do you usually wake up?"],
  ["Я обычно пропускаю завтрак.","I usually skip breakfast."],
  ["Она не пьёт кофе.","She doesn't drink coffee."],
  ["Ты работаешь по выходным?","Do you work on weekends?"],
  ["Где ты живёшь?","Where do you live?"],
- ["Он почти никогда не готовит.","He hardly ever cooks."],
+ ["Он почти никогда не готовит.","He hardly ever cooks.","He almost never cooks."],
  ["Извини, что опоздал.","Sorry I'm late."],
- ["Ты устал?","Are you tired?"],
+ ["Кто у вас дома готовит?","Who cooks at home?"],
  ["Она ездит на работу на машине?","Does she drive to work?"],
  ["Я обычно хожу на работу пешком.","I usually walk to work."],
  ["Как ты добираешься до работы?","How do you get to work?"],
- ["Иногда я хожу в спортзал после работы.","I sometimes go to the gym after work."],
- ["Сегодня магазин не работает.","The store isn't open today."],
- ["Он здесь не живёт.","He doesn't live here."],
- ["У тебя сейчас есть время?","Do you have time now?"],
+ ["Иногда я хожу в спортзал после работы.","Sometimes I go to the gym after work.","I sometimes go to the gym after work."],
+ ["Сегодня магазин не работает.","The store isn't open today.","The store is closed today."],
+ ["Ты завтракаешь? Нет.","Do you eat breakfast? No, I don't."],
+ ["У тебя есть минутка?","Do you have a minute?"],
  ["Нет, извини, я занят.","No, sorry, I'm busy."],
- ["Что ты обычно ешь на завтрак?","What do you usually have for breakfast?"],
- ["Я всегда беру кофе по дороге на работу.","I always grab coffee on the way to work."],
+ ["Что ты обычно ешь на завтрак?","What do you usually have for breakfast?","What do you usually eat for breakfast?"],
+ ["Я всегда беру кофе по дороге на работу.","I always grab a coffee on the way to work."],
  ["Мы редко ужинаем дома.","We rarely have dinner at home."]
 ];
 
@@ -232,7 +232,7 @@ function showB(it){
   function check(){
     built.dataset.locked="1";
     var mine=[].map.call(built.children,function(x){return x.textContent;}).join(" ");
-    if(mine===words.join(" ")){built.classList.add("ok");done++;}
+    if(mine===words.join(" ")||(d[2]||[]).some(function(x){return mine.toLowerCase()===x.replace(/\.$/,"").toLowerCase();})){built.classList.add("ok");done++;}
     else{built.classList.add("bad");errors.order++;
       var a=document.createElement("p");a.className="ans";a.textContent=d[1];c.insertBefore(a,pool);requeue(it);}
     pool.remove();progress();nextBtn(c);
@@ -244,7 +244,7 @@ function showC(it){
   var show=document.createElement("button");show.className="next";show.textContent="Показать ответ";
   show.onclick=function(){
     show.remove();
-    var a=document.createElement("p");a.className="ans";a.textContent=d[1];c.appendChild(a);
+    var a=document.createElement("p");a.className="ans";a.textContent=d[1];c.appendChild(a);if(d[2]){var al=document.createElement("p");al.className="ru";al.textContent="Можно и так: "+d[2];c.appendChild(al);}
     var m=document.createElement("div");m.className="marks";
     var y=document.createElement("button");y.className="mark yes";y.textContent="Получилось";
     y.onclick=function(){done++;next();};
